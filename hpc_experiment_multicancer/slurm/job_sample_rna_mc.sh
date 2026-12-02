@@ -2,7 +2,7 @@
 #SBATCH --partition=obiwan
 #SBATCH --ntasks 1
 #SBATCH --gres=gpu:1
-#SBATCH --time=01:00:00
+#SBATCH --time=05:00:00
 
 set -e  # propagate python/sbatch-step failures -- without this, a crashed
         # job falls through to cp -a below and SLURM reports false success
@@ -13,6 +13,10 @@ set -e  # propagate python/sbatch-step failures -- without this, a crashed
 # sampler, small batches), so this runs on obiwan rather than anakin --
 # keeps it off the anakin training chain and matches the cluster's
 # resource etiquette (obiwan for lightweight jobs).
+#
+# Time limit raised from 1h to 5h: --max-samples 2000 fit comfortably in
+# 1h, but larger evaluations (e.g. 25k for a FID50k-style run) need much
+# longer. The script is resumable (skips existing .png files) either way.
 
 source ~/miniconda3/etc/profile.d/conda.sh
 conda activate sdg
