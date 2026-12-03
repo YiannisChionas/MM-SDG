@@ -2,7 +2,7 @@
 #SBATCH --partition=obiwan
 #SBATCH --ntasks 1
 #SBATCH --gres=gpu:1
-#SBATCH --time=02:00:00
+#SBATCH --time=08:00:00
 
 set -e  # propagate python/sbatch-step failures -- without this, a crashed
         # job falls through to cp -a below and SLURM reports false success
@@ -11,6 +11,12 @@ set -e  # propagate python/sbatch-step failures -- without this, a crashed
 # (test-split) WSIs -- see sample_rna_sr_mc.py docstring. Heavier than
 # stage-1-only sampling (two models, 256x256 output) but still much
 # lighter than training, so obiwan rather than anakin.
+#
+# 2h was not enough -- a 5000-sample run (--max-samples 2000 default here
+# is smaller, but we've been overriding it to 5000) only reached 1024/5000
+# before TIMEOUT. Raised to 8h; resumable regardless (skips existing .png
+# files), so a second job would finish it even without this bump, just
+# with more resubmits.
 
 source ~/miniconda3/etc/profile.d/conda.sh
 conda activate sdg
