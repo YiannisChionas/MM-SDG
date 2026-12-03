@@ -152,7 +152,13 @@ def main():
             num_steps=args.num_steps, rho=args.rho, s_churn=args.s_churn,
             s_tmin=args.s_tmin, s_tmax=args.s_tmax, s_noise=args.s_noise,
         )
-        low_res_cond = upsample_and_blur(low_res, args.image_size, args.blur_kernel_size, args.blur_sigma)
+        # Stage 2 was trained with low_res_cond always derived from real
+        # images, which are always in [-1,1] -- but karras_sample's raw
+        # output is never clamped (only the final saved PNG is), so a
+        # few percent of pixels can land slightly outside that range
+        # (measured: ~3% of pixels, max deviation ~0.2). Clamp here to
+        # match what stage 2 actually saw during training.
+        low_res_cond = upsample_and_blur(low_res.clamp(-1, 1), args.image_size, args.blur_kernel_size, args.blur_sigma)
 
         high_res = karras_sample_sr(
             model2, ddpm_scheduler, low_res_cond, exprs, args.image_size, device,
