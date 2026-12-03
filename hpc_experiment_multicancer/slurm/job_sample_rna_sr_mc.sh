@@ -2,7 +2,7 @@
 #SBATCH --partition=obiwan
 #SBATCH --ntasks 1
 #SBATCH --gres=gpu:1
-#SBATCH --time=08:00:00
+#SBATCH --time=05:00:00
 
 set -e  # propagate python/sbatch-step failures -- without this, a crashed
         # job falls through to cp -a below and SLURM reports false success
@@ -14,9 +14,10 @@ set -e  # propagate python/sbatch-step failures -- without this, a crashed
 #
 # 2h was not enough -- a 5000-sample run (--max-samples 2000 default here
 # is smaller, but we've been overriding it to 5000) only reached 1024/5000
-# before TIMEOUT. Raised to 8h; resumable regardless (skips existing .png
-# files), so a second job would finish it even without this bump, just
-# with more resubmits.
+# before TIMEOUT. 5h is obiwan's partition max (sinfo -p obiwan) -- an
+# 8h attempt just sat PENDING forever (PartitionTimeLimit), never ran.
+# Resumable regardless (skips existing .png files), so multiple resubmits
+# finish a run that needs more than one 5h window.
 
 source ~/miniconda3/etc/profile.d/conda.sh
 conda activate sdg
