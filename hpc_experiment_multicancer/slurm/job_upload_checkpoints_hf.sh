@@ -18,7 +18,7 @@ STAGE1_DIR=/opt/storage/users/${USER}/experiments/hest-rna-multicancer
 STAGE2_DIR=/opt/storage/users/${USER}/experiments/hest-rna-sr-multicancer
 
 python3 ~/git/MM-SDG/hpc_experiment_multicancer/upload_checkpoints_hf.py \
-    --repo-id ichionas/hest-rna-cdm \
+    --repo-id YiannisChionas/hest-rna-cdm \
     --stage1-checkpoint ${STAGE1_DIR}/checkpoint.pt \
     --stage2-checkpoint ${STAGE2_DIR}/checkpoint.pt \
     "$@"
